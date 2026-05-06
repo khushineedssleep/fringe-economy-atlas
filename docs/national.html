@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <title>National Fringe Economy Maps</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -278,19 +279,16 @@ function drawRegulationMap() {
         text: rows.map(d => `${d.state}<br>${d.status}`),
         hovertemplate: "<b>%{text}</b><extra></extra>",
         colorscale: [
-            [0.00, regulationColors.Permissive],
-            [0.33, regulationColors.Permissive],
-            [0.34, regulationColors.Hybrid],
-            [0.66, regulationColors.Hybrid],
-            [0.67, regulationColors.Restrictive],
-            [1.00, regulationColors.Restrictive]
+            [0.00, "#55B7C2"],
+            [0.33, "#55B7C2"],
+            [0.34, "#8A5DAA"],
+            [0.66, "#8A5DAA"],
+            [0.67, "#D85A9B"],
+            [1.00, "#D85A9B"]
         ],
         showscale: false,
         marker: {
-            line: {
-                color: "white",
-                width: 0.8
-            }
+            line: { color: "white", width: 0.8 }
         }
     };
 
@@ -301,7 +299,7 @@ function drawRegulationMap() {
         text: rows.map(d => d.code),
         mode: "text",
         textfont: {
-            family: "Arial Black",
+            family: "Helvetica, Arial, sans-serif",
             size: 10,
             color: "white"
         },
@@ -313,10 +311,6 @@ function drawRegulationMap() {
         margin: {l: 0, r: 0, t: 40, b: 0},
         paper_bgcolor: "white",
         plot_bgcolor: "white",
-        font: {
-            family: "Helvetica, Arial, sans-serif",
-            color: "#1F1F1F"
-        },
         title: {
             text: `Payday Lending Regulatory Classification, ${year}`,
             x: 0.5,
@@ -329,31 +323,20 @@ function drawRegulationMap() {
             showland: true,
             landcolor: "#F4F5F7",
             bgcolor: "white"
-        },
-        annotations: [
-            {
-                x: 0.78,
-                y: 0.20,
-                xref: "paper",
-                yref: "paper",
-                showarrow: false,
-                align: "left",
-                text:
-                    `<span style="color:${regulationColors.Permissive}">■</span> Permissive<br>` +
-                    `<span style="color:${regulationColors.Hybrid}">■</span> Hybrid<br>` +
-                    `<span style="color:${regulationColors.Restrictive}">■</span> Restrictive`,
-                font: {size: 14}
-            }
-        ]
+        }
     };
 
     Plotly.newPlot(
-    "regulationMap",
-    [trace, centroidTrace],
-    layout,
-    {displayModeBar: false}
-);
-document.getElementById("regYearSelect").addEventListener("change", drawRegulationMap);
+        "regulationMap",
+        [trace, centroidTrace],
+        layout,
+        {displayModeBar: false}
+    );
+}
+
+document.getElementById("regYearSelect")
+    .addEventListener("change", drawRegulationMap);
+
 drawRegulationMap();
 </script>
 
