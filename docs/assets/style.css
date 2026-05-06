@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    background: #F4F5F7;
+    color: #1F1F1F;
+}
+
+.topbar {
+    background: #0B1F33;
+    color: white;
+    padding: 20px 28px;
+    border-bottom: 2px solid #A63446;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    margin-top: 6px;
+    color: #D9DCE1;
+    font-size: 14px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 320px 1fr 360px;
+    height: calc(100vh - 90px);
+}
+
+.sidebar {
+    background: white;
+    border-right: 1px solid #D9DCE1;
+    padding: 24px;
+}
+
+.analysis-panel {
+    background: white;
+    border-left: 1px solid #D9DCE1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.map-panel {
+    position: relative;
+    background: #EDEFF2;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+.control-group {
+    margin-bottom: 28px;
+}
+
+.control-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #1D4E89;
+    margin-bottom: 10px;
+}
+
+
+select,
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D9DCE1;
+    background: white;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+.metric-card {
+    border: 1px solid #D9DCE1;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #FAFBFC;
+}
+
+.metric-value {
+    font-size: 30px;
+    font-weight: 700;
+    color: #0B1F33;
+}
+
+.metric-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-top: 6px;
+}
+
+.map-legend {
+    background: white;
+    padding: 14px 16px;
+    border: 1px solid #D9DCE1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    font-family: Helvetica, Arial, sans-serif;
+    color: #1F1F1F;
+    width: 210px;
+}
+
+.legend-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.bivar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 34px);
+    grid-template-rows: repeat(3, 34px);
+    gap: 1px;
+    margin-bottom: 8px;
+}
+
+.bivar-grid div {
+    border: 1px solid #F4F5F7;
+}
+
+.legend-axis {
+    font-size: 11px;
+    color: #555;
+    margin-top: 3px;
+}
+
+.circle-legend-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 14px;
+    margin-bottom: 8px;
+}
+
+.circle-row {
+    font-size: 11px;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 6px 0;
+}
+
+.circle {
+    display: inline-block;
+    background: #C8322B;
+    border: 1px solid white;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.circle.small {
+    width: 8px;
+    height: 8px;
+}
+
+.circle.medium {
+    width: 14px;
+    height: 14px;
+}
+
+.circle.large {
+    width: 22px;
+    height: 22px;
+}

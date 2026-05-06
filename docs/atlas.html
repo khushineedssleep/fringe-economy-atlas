@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>American Fringe Economy Atlas</title>
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<link rel="stylesheet" href="assets/style.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="title">
+        American Fringe Economy Atlas
+    </div>
+
+    <div class="subtitle">
+        Spatial Analysis of Alternative Financial Services, 1997–2022
+    </div>
+</div>
+
+<div class="layout">
+
+    <div class="sidebar">
+
+        <div class="control-group">
+            <div class="control-label">CITY</div>
+
+            <select id="citySelect">
+                <option>Chicago</option>
+                <option>New York</option>
+                <option>Los Angeles</option>
+                <option>Houston</option>
+                <option>Phoenix</option>
+                <option>Philadelphia</option>
+                <option>San Antonio</option>
+                <option>San Diego</option>
+                <option>Dallas</option>
+                <option>San Jose</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <div class="control-label">YEAR: <span id="yearValue">2022</span></div>
+
+            <input
+                type="range"
+                min="2011"
+                max="2022"
+                value="2022"
+                id="yearSlider"
+            >
+        </div>
+
+        </div>
+
+        <div class="map-panel">
+            <div id="map"></div>
+        </div>
+
+        <div class="analysis-panel">
+
+            <div class="metric-card">
+                <div class="metric-value" id="fringeMetric">—</div>
+                <div class="metric-label">Fringe economy services per 100,000</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="incomeMetric">—</div>
+                <div class="metric-label">Median Income</div>
+            </div>
+
+            <div id="scatterplot"></div>
+
+        </div>
+
+    </div>
+
+    <script src="assets/app.js"></script>
+
+</body>
+</html>

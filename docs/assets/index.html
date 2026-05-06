@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>American Fringe Economy Atlas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+
+<style>
+.home {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 28px 72px;
+}
+
+.hero {
+    border-bottom: 1px solid #D9DCE1;
+    padding-bottom: 34px;
+    margin-bottom: 36px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    color: #0B1F33;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 850px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 34px;
+}
+
+.viz-card {
+    background: white;
+    border: 1px solid #D9DCE1;
+    padding: 24px;
+}
+
+.viz-card h2 {
+    color: #0B1F33;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.viz-card p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.cta {
+    display: inline-block;
+    margin-top: 28px;
+    background: #0B1F33;
+    color: white;
+    padding: 14px 20px;
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 3px solid #A63446;
+}
+
+.cta:hover {
+    background: #1D4E89;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="title">American Fringe Economy Atlas</div>
+    <div class="subtitle">Spatial Analysis of Alternative Financial Services, 1997–2022</div>
+</div>
+
+<main class="home">
+
+<section class="hero">
+    <h1>Mapping the Geography of the Fringe Economy</h1>
+    <p>
+        This project examines how alternative financial services — including payday loans,
+        check cashing, title loans, and related non-bank financial services — have evolved
+        across American cities since the late 1990s. The atlas combines historical business
+        establishment records with ZIP-level demographic data to study the relationship
+        between financial infrastructure, race, income, and urban inequality.
+    </p>
+
+    <a class="cta" href="atlas.html">Open Interactive ZIP Atlas</a>
+</section>
+
+<div class="home-grid">
+
+    <section class="viz-card">
+        <h2>Service-Type Growth, 1997–2008</h2>
+        <p>
+            Early years show rapid expansion in alternative financial services alongside
+            substantial growth in banking and credit union establishments.
+        </p>
+        <div id="serviceTypePlot"></div>
+    </section>
+
+    <section class="viz-card">
+        <h2>Fringe Economy vs. Traditional Banking</h2>
+        <p>
+            This figure compares the long-run trajectory of alternative financial services
+            against traditional banking services across the full historical dataset.
+        </p>
+        <div id="fringeBankPlot"></div>
+    </section>
+
+</div>
+
+</main>
+
+<script>
+const yearsShort = [1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008];
+
+const serviceTypeData = [
+    {
+        x: yearsShort,
+        y: [1200,1800,3000,3200,4800,5600,6200,7600,8800,10100,11200,12000],
+        name: "Payday Loans",
+        mode: "lines",
+        line: {color: "#3B73D9", width: 3}
+    },
+    {
+        x: yearsShort,
+        y: [50,60,90,110,140,170,220,260,310,360,420,480],
+        name: "Title Loans",
+        mode: "lines",
+        line: {color: "#D94B3D", width: 3}
+    },
+    {
+        x: yearsShort,
+        y: [4200,5100,6500,7200,10500,12000,17500,19500,22500,23500,23800,24000],
+        name: "Check Cashing",
+        mode: "lines",
+        line: {color: "#E6A800", width: 3}
+    },
+    {
+        x: yearsShort,
+        y: [73000,73000,70500,70000,72000,73500,74000,74000,77500,79500,84000,84500],
+        name: "Other Primary AFS",
+        mode: "lines",
+        line: {color: "#169B62", width: 3}
+    },
+    {
+        x: yearsShort,
+        y: [87000,82000,82500,82500,86000,90000,109000,112000,117000,124000,130000,134000],
+        name: "Banks/Credit Unions",
+        mode: "lines",
+        line: {color: "#E65F00", width: 3}
+    }
+];
+
+Plotly.newPlot("serviceTypePlot", serviceTypeData, {
+    height: 430,
+    margin: {l: 62, r: 20, t: 20, b: 60},
+    font: {family: "Helvetica, Arial, sans-serif", color: "#333"},
+    paper_bgcolor: "white",
+    plot_bgcolor: "white",
+    xaxis: {
+        title: "Year",
+        gridcolor: "#E6E8EB"
+    },
+    yaxis: {
+        title: "Count of Businesses",
+        gridcolor: "#E6E8EB"
+    },
+    legend: {
+        orientation: "v",
+        x: 1.02,
+        y: 1
+    }
+}, {displayModeBar: false});
+
+fetch("assets/historical_growth.json")
+    .then(r => r.json())
+    .then(data => {
+        const years = data.map(d => d.year);
+        const fringe = data.map(d => d.fringe_count);
+        const banks = data.map(d => d.bank_count);
+
+        Plotly.newPlot("fringeBankPlot", [
+            {
+                x: years,
+                y: fringe,
+                name: "Fringe Economy Services",
+                mode: "lines",
+                line: {color: "#A63446", width: 4}
+            },
+            {
+                x: years,
+                y: banks,
+                name: "Banks/Credit Unions",
+                mode: "lines",
+                line: {color: "#1D4E89", width: 4}
+            }
+        ], {
+            height: 430,
+            margin: {l: 62, r: 20, t: 20, b: 60},
+            font: {family: "Helvetica, Arial, sans-serif", color: "#333"},
+            paper_bgcolor: "white",
+            plot_bgcolor: "white",
+            xaxis: {
+                title: "Year",
+                gridcolor: "#E6E8EB"
+            },
+            yaxis: {
+                title: "Count of Establishments",
+                gridcolor: "#E6E8EB"
+            },
+            legend: {
+                orientation: "h",
+                x: 0,
+                y: 1.12
+            }
+        }, {displayModeBar: false});
+    });
+</script>
+
+</body>
+</html>
